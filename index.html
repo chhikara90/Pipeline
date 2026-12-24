@@ -29,7 +29,8 @@ a{color:inherit;text-underline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 section{padding:clamp(56px,6.5vw,92px) 0;position:relative}
 .lead{font-size:clamp(18px,1.55vw,21px);color:var(--soft)}
-.ember{background:linear-gradient(90deg,#ffb27a,var(--e) 40%,#c79bff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.ember{color:#ff9a5c;padding-right:.08em}
+.ember .w>span{background:linear-gradient(90deg,#ffb27a,var(--e) 55%,#c79bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding-right:.06em}
 
 .grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .halo{position:absolute;pointer-events:none;border-radius:50%;filter:blur(100px);z-index:-1}
@@ -262,8 +263,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:#fff;border-color:#fff}
 .cur.on{opacity:1}
 details{overflow:hidden}
-.end h2{background:radial-gradient(500px circle at var(--ex,50%) var(--ey,50%),#ffb27a,#c9a2ff 35%,var(--ink) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.end h2 .serif{color:transparent}
 .price{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .b .vis{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .b:hover .vis{transform:scale(1.04)}
