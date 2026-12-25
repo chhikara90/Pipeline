@@ -283,6 +283,7 @@ details{overflow:hidden}
 .fld>span,.fld legend{font-size:15px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;padding:0}
 .fld output{color:var(--ink);font-weight:600}
 .fld input:not([type=range]):not([type=radio]),.fld select{width:100%;min-height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:var(--card2);color:var(--ink);font:inherit;padding:0 16px}
+.fn{margin:.4rem 0 0;opacity:.6;font-size:.78rem}
 .fld input:not([type=range]):focus,.fld select:focus{outline:2px solid var(--e);outline-offset:1px}
 input[type=range]:focus,input[type=range]:focus-visible{outline:none;box-shadow:none}
 .inp{display:flex;align-items:center;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:var(--card2);padding-left:16px}
@@ -639,13 +640,19 @@ input[type=range]{width:100%;accent-color:var(--e);height:28px}
   const roiCalc=()=>{const v=Math.max(0,+$('rv').value||0),c=+$('rc').value,n=+$('rn').value;$('rco').textContent=c+'%';$('rno').textContent=n;const inv=n*250,cl=n*c/100,rev=cl*v;$('oi').textContent=usd(inv);$('oc').textContent=(Math.round(cl*10)/10).toString();$('or').textContent=usd(rev);$('on').textContent=(rev-inv<0?'-':'')+usd(Math.abs(rev-inv));$('ox').textContent=(inv?rev/inv:0).toFixed(1)+'x'};
   ['rv','rc','rn'].forEach(id=>$(id).addEventListener('input',roiCalc));roiCalc();
   // v6: application -> Calendly
+  // save answers to Google Sheet as they are typed
+  const SHEET='https://script.google.com/macros/s/AKfycby5VB8LuY7Qn6WpHzF-nIVZJgb1WHHKlJAi_gWwJoT4AofcL7MvAWEx-Or5cEIM5DMk/exec';
+  const sid=(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random()).slice(0,18);
+  const save=st=>{if(!SHEET)return;const d=new FormData($('af'));const p={sid,status:st,page:location.href};['name','email','site','sell','rev','deal','budget'].forEach(k=>p[k]=d.get(k)||'');if(!p.name&&!p.email)return;try{fetch(SHEET,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)})}catch(_){}};
+  let stt;$('af').addEventListener('input',()=>{clearTimeout(stt);stt=setTimeout(()=>save('typing'),1500)});
+  $('af').addEventListener('change',()=>{clearTimeout(stt);save('typing')});
   $('af').addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f);const miss=[...f.querySelectorAll('[required]')].some(x=>x.type==='radio'?!d.get(x.name):!x.value.trim());
     if(miss){$('ae').textContent='Please fill in every field.';return}
     if(!/^\S+@\S+\.\S+$/.test(d.get('email'))){$('ae').textContent='Please enter a valid email address.';return}
     $('ae').textContent='';
-    if(d.get('budget')!=='yes'){f.querySelectorAll('.g2,.fld,button,.err').forEach(x=>x.hidden=true);$('ad').hidden=false;return}
+    if(d.get('budget')!=='yes'){f.querySelectorAll('.g2,.fld,button,.err').forEach(x=>x.hidden=true);save('not qualified');$('ad').hidden=false;return}
     const notes=`Website: ${d.get('site')} | Sells: ${d.get('sell')} | Revenue: ${d.get('rev')} | Deal size: ${d.get('deal')}`;
-    const u=new URL('https://calendly.com/meetwithsumit/30min');u.searchParams.set('name',d.get('name'));u.searchParams.set('email',d.get('email'));u.searchParams.set('a1',notes);location.href=u.toString()});
+    const u=new URL('https://calendly.com/meetwithsumit/30min');u.searchParams.set('name',d.get('name'));u.searchParams.set('email',d.get('email'));u.searchParams.set('a1',notes);save('sent to calendar');setTimeout(()=>location.href=u.toString(),300)});
   // header
   const hd=$('hd');const onS=()=>hd.classList.toggle('s',scrollY>20);addEventListener('scroll',onS,{passive:true});onS();
 
