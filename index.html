@@ -283,7 +283,8 @@ details{overflow:hidden}
 .fld>span,.fld legend{font-size:15px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;padding:0}
 .fld output{color:var(--ink);font-weight:600}
 .fld input:not([type=range]):not([type=radio]),.fld select{width:100%;min-height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:var(--card2);color:var(--ink);font:inherit;padding:0 16px}
-.fld input:focus,.fld select:focus{outline:2px solid var(--e);outline-offset:1px}
+.fld input:not([type=range]):focus,.fld select:focus{outline:2px solid var(--e);outline-offset:1px}
+input[type=range]:focus,input[type=range]:focus-visible{outline:none;box-shadow:none}
 .inp{display:flex;align-items:center;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:var(--card2);padding-left:16px}
 .inp b{color:var(--soft);font-weight:500}.inp input{border:0!important;background:none!important;outline:none!important}
 input[type=range]{width:100%;accent-color:var(--e);height:28px}
@@ -466,8 +467,9 @@ input[type=range]{width:100%;accent-color:var(--e);height:28px}
           <div class="kv"><small>Your investment</small><b id="oi">$25,000</b></div>
           <div class="kv"><small>New clients</small><b id="oc">15</b></div>
           <div class="kv"><small>First-year revenue</small><b id="or">$225,000</b></div>
+          <div class="kv"><small>Net return after our fee</small><b id="on">$200,000</b></div>
           <div class="kv big2"><small>Return on investment</small><b id="ox">9.0x</b></div>
-          <p class="sm">An estimate from the numbers you enter, not a promise of results.</p>
+          <p class="sm">The return multiple depends on your deal value and close rate, so it stays the same as you add calls. Your net return grows with every call. An estimate, not a promise of results.</p>
         </div>
       </div>
     </div>
@@ -634,7 +636,7 @@ input[type=range]{width:100%;accent-color:var(--e);height:28px}
 
   // v6: ROI calculator
   const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
-  const roiCalc=()=>{const v=Math.max(0,+$('rv').value||0),c=+$('rc').value,n=+$('rn').value;$('rco').textContent=c+'%';$('rno').textContent=n;const inv=n*250,cl=n*c/100,rev=cl*v;$('oi').textContent=usd(inv);$('oc').textContent=(Math.round(cl*10)/10).toString();$('or').textContent=usd(rev);$('ox').textContent=(inv?rev/inv:0).toFixed(1)+'x'};
+  const roiCalc=()=>{const v=Math.max(0,+$('rv').value||0),c=+$('rc').value,n=+$('rn').value;$('rco').textContent=c+'%';$('rno').textContent=n;const inv=n*250,cl=n*c/100,rev=cl*v;$('oi').textContent=usd(inv);$('oc').textContent=(Math.round(cl*10)/10).toString();$('or').textContent=usd(rev);$('on').textContent=(rev-inv<0?'-':'')+usd(Math.abs(rev-inv));$('ox').textContent=(inv?rev/inv:0).toFixed(1)+'x'};
   ['rv','rc','rn'].forEach(id=>$(id).addEventListener('input',roiCalc));roiCalc();
   // v6: application -> Calendly
   $('af').addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f);const miss=[...f.querySelectorAll('[required]')].some(x=>x.type==='radio'?!d.get(x.name):!x.value.trim());
