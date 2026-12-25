@@ -283,7 +283,8 @@ details{overflow:hidden}
 .fld>span,.fld legend{font-size:15px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;padding:0}
 .fld output{color:var(--ink);font-weight:600}
 .fld input:not([type=range]):not([type=radio]),.fld select{width:100%;min-height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:var(--card2);color:var(--ink);font:inherit;padding:0 16px}
-.fn{margin:.4rem 0 0;opacity:.6;font-size:.78rem}
+.fl{display:flex;gap:18px;flex-wrap:wrap}.fl a{color:inherit;text-decoration:none}.fl a:hover{text-decoration:underline}
+.tl{font-size:.8rem;opacity:.7;margin-top:.5rem}.tl a{color:inherit}
 .fld input:not([type=range]):focus,.fld select:focus{outline:2px solid var(--e);outline-offset:1px}
 input[type=range]:focus,input[type=range]:focus-visible{outline:none;box-shadow:none}
 .inp{display:flex;align-items:center;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:var(--card2);padding-left:16px}
@@ -340,7 +341,7 @@ input[type=range]{width:100%;accent-color:var(--e);height:28px}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn ghost" href="#roi">Calculate your ROI</a>
       </div>
-      <p class="note rv">$250 per booked meeting. No outbound team needed: we do the work, you take the calls.</p>
+      <p class="note rv">$250 per booked meeting. No outbound team needed: we do the work, you take the calls. <a href="/terms.html" style="color:inherit">Terms apply</a>.</p>
     </div>
 
     <div class="wrap">
@@ -430,6 +431,7 @@ input[type=range]{width:100%;accent-color:var(--e);height:28px}
       <div class="gp rv">
         <p>You pay $250 for each booked sales call, and we guarantee 100 of them. If we book fewer than 100 within the 90 days, we refund $250 for every call we&#8217;re short.</p>
         <p>You only ever pay for meetings that happen. That keeps us focused on booked calls, not activity reports.</p>
+        <p class="tl">Applies to accepted clients. <a href="/terms.html">Read the full guarantee terms</a>.</p>
       </div>
       <div class="beam b2" aria-hidden="true"></div>
     </div>
@@ -455,7 +457,7 @@ input[type=range]{width:100%;accent-color:var(--e);height:28px}
     <div class="wrap">
       <div class="head2">
         <h2 class="rv">What 100 booked calls are worth <span class="serif ember">to you.</span></h2>
-        <p class="lead rv">Enter your own numbers. The calculator shows what 100 sales calls could return at your close rate.</p>
+        <p class="lead rv">Enter your own numbers. The defaults below are only an example.</p>
       </div>
       <div class="roi rv">
         <div class="card roi-in">
@@ -470,7 +472,7 @@ input[type=range]{width:100%;accent-color:var(--e);height:28px}
           <div class="kv"><small>First-year revenue</small><b id="or">$225,000</b></div>
           <div class="kv"><small>Net return after our fee</small><b id="on">$200,000</b></div>
           <div class="kv big2"><small>Return on investment</small><b id="ox">9.0x</b></div>
-          <p class="sm">The return multiple depends on your deal value and close rate, so it stays the same as you add calls. Your net return grows with every call. An estimate, not a promise of results.</p>
+          <p class="sm">Example figures based on the numbers above, not a promise of revenue or results. The multiple depends on your deal value and close rate, so it stays the same as you add calls, while your net return grows with every call. <a href="/terms.html">See terms</a>.</p>
         </div>
       </div>
     </div>
@@ -543,7 +545,7 @@ input[type=range]{width:100%;accent-color:var(--e);height:28px}
 <footer>
   <div class="wrap">
     <span>© 2026 PipelineScaler</span>
-    <span>hello@pipelinescaler.com</span>
+    <span class="fl"><a href="mailto:hello@pipelinescaler.com">hello@pipelinescaler.com</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></span>
   </div>
 </footer>
 
