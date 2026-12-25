@@ -651,8 +651,7 @@ input[type=range]{width:100%;accent-color:var(--e);height:28px}
     if(!/^\S+@\S+\.\S+$/.test(d.get('email'))){$('ae').textContent='Please enter a valid email address.';return}
     $('ae').textContent='';
     if(d.get('budget')!=='yes'){f.querySelectorAll('.g2,.fld,button,.err').forEach(x=>x.hidden=true);save('not qualified');$('ad').hidden=false;return}
-    const notes=`Website: ${d.get('site')} | Sells: ${d.get('sell')} | Revenue: ${d.get('rev')} | Deal size: ${d.get('deal')}`;
-    const u=new URL('https://calendly.com/meetwithsumit/30min');u.searchParams.set('name',d.get('name'));u.searchParams.set('email',d.get('email'));u.searchParams.set('a1',notes);save('sent to calendar');setTimeout(()=>location.href=u.toString(),300)});
+    const u=new URL('https://calendly.com/meetwithsumit/30min');u.searchParams.set('name',d.get('name'));u.searchParams.set('email',d.get('email'));save('sent to calendar');setTimeout(()=>location.href=u.toString(),300)});
   // header
   const hd=$('hd');const onS=()=>hd.classList.toggle('s',scrollY>20);addEventListener('scroll',onS,{passive:true});onS();
 
